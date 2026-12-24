@@ -1,4 +1,5 @@
 import Image from "next/image";
+import NetworkWire from "@/components/NetworkWire";
 import experience from "@/data/experience.json";
 import projects from "@/data/projects.json";
 
@@ -32,13 +33,16 @@ export default function Page() {
                 </nav>
                 <a className="availability" href="mailto:pratheek1101@gmail.com"><span /> Available for opportunities</a>
             </header>
+            <NetworkWire />
 
             <section className="hero-section page-width" id="top">
                 <div className="hero-copy">
-                    <p className="eyebrow"><span>Software engineer</span><span className="eyebrow-divider" />Bengaluru, India</p>
+                    <p className="eyebrow">
+                        <span className="eyebrow-location">Software engineer · Bengaluru</span>
+                    </p>
                     <h1>Pratheek<br /><span>Achar.</span></h1>
-                    <p className="hero-summary">I build thoughtful web products, dependable backend systems, and practical AI workflows.</p>
-                    <p className="hero-detail">Currently at AT&amp;T, working across product interfaces, microservices, and cloud-native applications.</p>
+                    <p className="hero-summary">I build software that connects products, backend systems, and the people who rely on them.</p>
+                    <p className="hero-detail">At AT&amp;T, I build tools for network teams, microservices, and cloud workflows.</p>
                     <div className="hero-actions">
                         <a className="action-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
                         <a className="action-secondary" href="/PratheekBJ.pdf" target="_blank" rel="noreferrer">Résumé <span aria-hidden="true">↗</span></a>
@@ -46,13 +50,13 @@ export default function Page() {
                 </div>
                 <figure className="hero-portrait">
                     <Image src="/dp.jpg" alt="Pratheek Achar" width={1200} height={1800} priority sizes="(max-width: 767px) 88vw, 40vw" />
-                    <figcaption><span>01 / 05</span><span>Building with care, shipping with purpose.</span></figcaption>
+                    <figcaption><span>NODE 01 / BENGALURU</span><span>UPLINK ACTIVE · VOICE + DATA</span></figcaption>
                 </figure>
             </section>
 
             <section className="content-section page-width" id="work">
                 <div className="section-heading">
-                    <p className="section-index">01 / Selected work</p>
+                    <p className="section-index">01 / Data traffic · Selected work</p>
                     <h2>Things I’ve built</h2>
                 </div>
                 <div className="project-list">
@@ -72,7 +76,7 @@ export default function Page() {
 
             <section className="content-section page-width" id="experience">
                 <div className="section-heading">
-                    <p className="section-index">02 / Experience</p>
+                    <p className="section-index">02 / Routing table · Experience</p>
                     <h2>Where I’ve worked</h2>
                 </div>
                 <div className="experience-list">
@@ -97,7 +101,7 @@ export default function Page() {
 
             <section className="content-section page-width" id="skills">
                 <div className="section-heading">
-                    <p className="section-index">03 / Toolkit</p>
+                    <p className="section-index">03 / Protocol stack · Toolkit</p>
                     <h2>Tools for the whole stack</h2>
                 </div>
                 <div className="skill-list">
@@ -113,7 +117,7 @@ export default function Page() {
             <footer className="contact-section" id="contact">
                 <div className="contact-inner page-width">
                     <div>
-                        <p className="section-index">04 / Get in touch</p>
+                        <p className="section-index">04 / Open channel · Get in touch</p>
                         <h2>Have something<br />good to build?</h2>
                     </div>
                     <div className="contact-links">

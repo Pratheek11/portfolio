@@ -27,7 +27,142 @@ html {
 }
 
 .site-shell {
-  overflow: hidden;
+  overflow-x: clip;
+}
+
+.network-route {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: rgba(245, 246, 242, 0.96);
+  backdrop-filter: blur(10px);
+}
+
+.network-route-inner {
+  position: relative;
+  width: min(100% - 3rem, 1160px);
+  height: 78px;
+  margin-inline: auto;
+}
+
+.route-track {
+  position: absolute;
+  top: 19px;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: var(--line);
+}
+
+.route-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #71a985;
+  box-shadow: 0 0 8px rgba(71, 116, 80, 0.3);
+}
+
+.route-packet {
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  left: 10%;
+  width: 9px;
+  height: 9px;
+  transform: translateX(-50%);
+  border: 1px solid #477450;
+  border-radius: 50%;
+  background: #71a985;
+  box-shadow: 0 0 0 3px var(--sage), 0 0 10px rgba(71, 116, 80, 0.5);
+  transition: left 100ms linear;
+}
+
+.route-packet::after {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid #71a985;
+  border-radius: 50%;
+  animation: signal-ring 1.8s ease-out infinite;
+  content: "";
+}
+
+.route-stops {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.route-stop {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding-top: 2px;
+  color: #78867a;
+  text-align: center;
+  text-decoration: none;
+}
+
+.route-equipment {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--background);
+  color: #718b74;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.route-equipment svg {
+  width: 27px;
+  height: 27px;
+}
+
+.route-label {
+  color: var(--foreground);
+  font-size: 0.67rem;
+  font-weight: 620;
+  line-height: 1.05;
+}
+
+.route-detail {
+  color: #7a887c;
+  font-size: 0.56rem;
+  line-height: 1;
+}
+
+.route-stop.is-passed .route-equipment {
+  color: #527357;
+}
+
+.route-stop.is-active .route-equipment {
+  border-color: #93aa94;
+  background: #e5ece5;
+  color: #31523b;
+  box-shadow: 0 0 0 3px rgba(229, 236, 229, 0.85);
+}
+
+.route-stop.is-active .route-label,
+.route-stop.is-active .route-detail {
+  color: #31523b;
+}
+
+.route-stop:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid #78947b;
+  outline-offset: -2px;
+}
+
+@keyframes signal-ring {
+  from { opacity: 0.75; transform: scale(0.7); }
+  to { opacity: 0; transform: scale(2.6); }
 }
 
 .page-width {
@@ -104,7 +239,7 @@ html {
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
   gap: clamp(2rem, 7vw, 7rem);
-  padding-block: clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(1.25rem, 2.5vw, 2.5rem);
 }
 
 .eyebrow,
@@ -118,8 +253,31 @@ html {
 
 .eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.7rem;
+}
+
+.section-index {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-index.is-live::before {
+  box-shadow: 0 0 0 4px var(--sage), 0 0 12px rgba(71, 116, 80, 0.45);
+}
+
+.eyebrow::before,
+.section-index::before {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: 1px solid #78947b;
+  border-radius: 50%;
+  background: #71a985;
+  box-shadow: 0 0 0 3px var(--sage);
+  content: "";
 }
 
 .eyebrow-divider {
@@ -189,7 +347,7 @@ html {
 .hero-portrait {
   position: relative;
   width: 100%;
-  aspect-ratio: 0.92;
+  aspect-ratio: 1.1;
   overflow: hidden;
   border-radius: 48% 48% 5px 5px;
   background: #e4ebe3;
@@ -386,6 +544,29 @@ html {
 }
 
 @media (max-width: 767px) {
+  .network-route-inner {
+    width: min(100% - 1rem, 1160px);
+    height: 72px;
+  }
+
+  .route-equipment {
+    width: 30px;
+    height: 30px;
+  }
+
+  .route-equipment svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .route-label {
+    font-size: 0.5rem;
+  }
+
+  .route-detail {
+    font-size: 0.42rem;
+  }
+
   .page-width,
   .site-header {
     width: min(100% - 2rem, 1160px);
@@ -415,15 +596,25 @@ html {
   .hero-section {
     grid-template-columns: 1fr;
     gap: 0;
-    padding-block: 2.5rem 2rem;
+    padding-block: 1rem 0.8rem;
   }
 
   .hero-copy h1 {
+    margin-top: 1rem;
     font-size: 3.3rem;
   }
 
+  .eyebrow-divider {
+    display: none;
+  }
+
   .hero-summary {
+    margin-top: 1rem;
     font-size: 1.1rem;
+  }
+
+  .hero-actions {
+    margin-top: 1.4rem;
   }
 
   .hero-portrait {
@@ -505,4 +696,5 @@ html {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-portrait { animation: none; }
+  .route-packet::after { animation: none; }
 }
