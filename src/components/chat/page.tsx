@@ -1,8 +1,6 @@
 "use client";
 
 import { createContext, Suspense, use, useContext, useEffect, useRef, useState } from "react";
-import { Button } from 'primereact/button';
-import { InputTextarea } from 'primereact/inputtextarea';
 import { useSearchParams } from "next/navigation";
 import { PageContext } from "@/app/pageContext";
 import ChatUtil from "@/utils/ChatUtil";
@@ -219,9 +217,41 @@ function ChatContent() {
     }, [typingDisplayed, isTyping]);
 
     return (
-        <div className="h-full flex flex-col items-center justify-center relative">
-            <div ref={messagesContainerRef} className={`${(id && currentMessages.length > 0) ? 'h-full' : 'h-10'} overflow-auto w-full flex justify-center`}>
-            <div className="w-[80%] flex flex-col gap-6 md:w-[64%]">
+        <div className="relative flex h-full flex-col items-center justify-center bg-[#f5f6f2]">
+            <div ref={messagesContainerRef} className="h-full w-full overflow-auto">
+            {currentMessages.length === 0 ? (
+                <section className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center px-5 pb-32 pt-10 md:px-10">
+                    <div className="mb-7 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#526356]">
+                        <span className="h-2 w-2 rounded-full bg-[#71a985]" />
+                        Software developer · Bangalore, India
+                    </div>
+                    <h1 className="max-w-3xl text-5xl font-semibold leading-[1.04] tracking-tight text-[#17231d] md:text-7xl">
+                        I build useful things for the web.
+                    </h1>
+                    <p className="mt-6 max-w-2xl text-base leading-7 text-[#59645c] md:text-lg">
+                        I’m Pratheek, a software developer working across product interfaces, backend systems, and practical AI. Explore my work or ask me anything.
+                    </p>
+                    <div className="mt-7 flex flex-wrap gap-2" aria-label="Core technologies">
+                        {["TypeScript", "React", "Spring Boot", "Python", "LLM integrations"].map((skill) => (
+                            <span key={skill} className="rounded-full border border-[#d9ded6] px-3 py-1.5 text-xs font-medium text-[#405047]">{skill}</span>
+                        ))}
+                    </div>
+                    <div className="mt-10 grid max-w-3xl gap-3 sm:grid-cols-3">
+                        {[
+                            ["01", "See selected projects", "Projects"],
+                            ["02", "Explore my experience", "Experience"],
+                            ["03", "What can I help with?", "Skills"],
+                        ].map(([number, label, prompt]) => (
+                            <button key={number} type="button" onClick={() => handleShortcutClick(prompt)} className="group flex min-h-20 items-center justify-between rounded-lg border border-[#d9ded6] bg-white/70 px-4 py-3 text-left transition-colors hover:border-[#789b7f] hover:bg-white">
+                                <span><span className="mb-1 block text-[10px] font-semibold tracking-wider text-[#809087]">{number}</span><span className="text-sm font-medium text-[#26352b]">{label}</span></span>
+                                <span aria-hidden="true" className="text-lg text-[#67836d] transition-transform group-hover:translate-x-1">↗</span>
+                            </button>
+                        ))}
+                    </div>
+                    <a href="/PratheekBJ.pdf" target="_blank" rel="noreferrer" className="mt-6 w-fit text-sm font-medium text-[#405047] underline decoration-[#a8b7aa] underline-offset-4 hover:text-[#17231d]">View résumé <span aria-hidden="true">↗</span></a>
+                </section>
+            ) : (
+            <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 px-5 pb-32 pt-8 md:px-10">
                 {
                     currentMessages.map((chat, index) => {
                         return (
@@ -236,7 +266,7 @@ function ChatContent() {
                                         {typeof chat.message === "string" && chat.message.toLowerCase().includes("resume") ? 
                                             <div className="flex items-center gap-2 ml-1">
                                                 <h4>Resume</h4>
-                                                <Button icon="pi pi-download" rounded text aria-label="Download Resume" onClick={() => window.open('/PratheekBJ.pdf', '_blank')} />
+                                                <a href="/PratheekBJ.pdf" target="_blank" rel="noreferrer" aria-label="Open résumé" className="rounded-full border border-[#d9ded6] px-3 py-1 text-sm hover:bg-white">Download ↗</a>
                                             </div>
                                             : 
                                             typeof chat.message === "string" ? (
@@ -287,19 +317,19 @@ function ChatContent() {
                         )
                     })
                 }
-            </div>
+                </div>
+                )}
                     <div role="status" aria-live="polite" className="sr-only">{typingDisplayed}</div>
                     <div ref={messagesEndRef} />
             </div>
             <div className={`
-                    w-full fixed flex justify-center h-24
+                    absolute bottom-0 w-full flex h-24 justify-center
                     transition-all duration-300 ease-in-out
-                    ${currentMessages.length > 0 ? "bottom-0" : "bottom-[50%]"}
                     `}
             >
                     <div
                         className={`
-                            absolute bottom-full w-[80%] md:w-[64%]
+                            absolute bottom-full w-[calc(100%-2.5rem)] max-w-4xl md:w-[calc(100%-5rem)]
                             flex justify-center
                             transition-all duration-150 ease-out
                             ${open 
@@ -307,35 +337,19 @@ function ChatContent() {
                                 : "translate-y-2 opacity-0 pointer-events-none"}
                         `}
                     >
-                        <div className="w-[95%] bg-[#fff] rounded-2xl flex flex-col items-center max-h-50 overflow-auto" style={{border: '1px solid black', borderBottom: 0, borderRadius: '1rem 1rem 0 0'}}>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('About')} label="/about" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('Experience')} label="/experience" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('Projects')} label="/projects" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('Skills')} label="/skills" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('Contact')} label="/contact" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('Get me Resume')} label="/resume" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
-                            <div className="w-full">
-                                <Button onClick={() => handleShortcutClick('How are you Trained ?')} label="/trained" style={{background: 'transparent', width: '100%', border: 0, color: 'black', textAlign: 'left', borderBottom: '1px solid #ccc', borderRadius: 0, outline: 'none', boxShadow: 'none'}} />
-                            </div>
+                        <div className="flex max-h-56 w-[95%] flex-col overflow-auto rounded-t-lg border border-[#d9ded6] border-b-0 bg-white">
+                            {["About", "Experience", "Projects", "Skills", "Contact", "Get me Resume", "How are you Trained ?"].map((shortcut) => (
+                                <button key={shortcut} type="button" onClick={() => handleShortcutClick(shortcut)} className="w-full border-b border-[#edf0eb] px-4 py-3 text-left text-sm text-[#26352b] hover:bg-[#f5f6f2]">/{shortcut.toLowerCase().replaceAll(" ", "-")}</button>
+                            ))}
                         </div>
                     </div>
                 <div
-                    className="w-[80%] md:w-[64%] border rounded-2xl flex items-center h-20 p-2 bg-white"
+                    className="w-[calc(100%-2.5rem)] max-w-4xl rounded-xl border border-[#d9ded6] bg-white p-2 shadow-[0_8px_32px_rgba(23,35,29,0.08)] md:w-[calc(100%-5rem)]"
                 >
-                    <InputTextarea placeholder="Type a message or /" disabled={loading} value={typingMessage} onChange={(e) => setTypingMessage(e.target.value)} className="w-full resize-none" style={{border: 'none', boxShadow: 'none', outline: 'none'}} />
-                    <Button icon="pi pi-arrow-up" onClick={() => handleSendMessage()} disabled={loading} rounded aria-label="Send" size="small" style={{backgroundColor: 'black', outline: 'none', border: 'none', boxShadow: 'none'}}/>
+                    <div className="flex h-14 items-center gap-3">
+                        <textarea placeholder="Ask about my work, skills, or experience..." aria-label="Message Pratheek" disabled={loading} value={typingMessage} onChange={(event) => setTypingMessage(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); handleSendMessage(); } }} rows={1} className="h-full min-w-0 flex-1 resize-none bg-transparent px-3 py-4 text-sm text-[#17231d] outline-none placeholder:text-[#89948b] disabled:opacity-50" />
+                        <button type="button" onClick={() => handleSendMessage()} disabled={loading || typingMessage.trim() === ""} aria-label="Send message" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#24382a] text-xl text-white transition-colors hover:bg-[#3b5942] disabled:cursor-not-allowed disabled:opacity-40">↑</button>
+                    </div>
                 </div>
             </div>
         </div>

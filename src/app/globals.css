@@ -3,15 +3,14 @@
 @import "primereact/resources/themes/lara-light-blue/theme.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f5f6f2;
+  --foreground: #17231d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -24,13 +23,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Roboto', Arial, Helvetica, sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-size: revert;
-  font-weight: revert;
-  font-family: 'Roboto', Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
 }
 
 .bodyContent {
@@ -95,4 +88,103 @@ h1, h2, h3, h4, h5, h6 {
 
 .before-gray-400::before {
   @apply absolute -left-8 rounded-4xl h-6 w-6 bg-gray-400;
+}
+
+.portfolio-tabs .p-tabmenu-nav {
+  overflow-x: auto;
+  border-color: #d9ded6;
+  background: transparent;
+}
+
+.portfolio-tabs .p-tabmenuitem .p-menuitem-link {
+  border-color: transparent;
+  background: transparent;
+  color: #59645c;
+  padding: 0.75rem 0.85rem;
+  font-size: 0.9rem;
+}
+
+.portfolio-tabs .p-tabmenuitem.p-highlight .p-menuitem-link {
+  border-color: #68846e;
+  color: #24382a;
+}
+
+.portfolio .p-button:not(.p-button-text) {
+  border-color: #24382a;
+  background: #24382a;
+}
+
+.portfolio .p-button:not(.p-button-text):enabled:hover {
+  border-color: #3b5942;
+  background: #3b5942;
+}
+
+.portfolio .p-button.p-button-text {
+  color: #405b45;
+}
+
+.portfolio .p-button.p-button-text:enabled:hover {
+  background: #e9f0e9;
+  color: #24382a;
+}
+
+.portfolio-project-tag.p-tag {
+  background: #e9f0e9;
+  color: #405b45;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #d9ded6;
+  border-radius: 0.5rem;
+  background: #fff;
+  padding: 0.75rem 1rem;
+  color: #26352b;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-2px);
+  border-color: #789b7f;
+}
+
+.pod-deploy {
+  animation: pod-deploy 460ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@media (max-width: 640px) {
+  .portfolio-tabs .p-tabmenuitem .p-menuitem-link {
+    gap: 0;
+    padding: 0.7rem 0.3rem;
+    font-size: 0.72rem;
+  }
+
+  .portfolio-tabs .p-menuitem-icon {
+    display: none;
+  }
+}
+
+@keyframes pod-deploy {
+  from {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.985);
+    clip-path: inset(0 0 18% 0 round 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    clip-path: inset(0 0 0 0 round 6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-deploy {
+    animation: none;
+  }
 }

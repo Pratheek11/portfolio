@@ -1,66 +1,27 @@
 "use client";
 
-import Loading from "@/components/loader/loading";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import Skills from "../skills/page";
+import { Button } from "primereact/button";
 
 export default function Home() {
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-  }, []);
-
   return (
-    <div className="w-full h-full flex overflow-auto mb-2">
-      {loading ? (
-        <Loading />
-      ) : (
-        <div className="w-4/5 flex flex-col gap-5 self-center m-auto">
-          <div className="w-full flex">
-            <div className="w-1/4 overflow-hidden">
-              <Image
-                alt="dp"
-                src="/profile.png"
-                height={100}
-                width={300}
-                style={{ borderRadius: "50%" }}
-              />
-            </div>
-            <div className="w-3/4 flex flex-col items-start justify-center gap-2.5">
-              <div>
-                <h1>
-                  Hey, I'm Pratheek{" "}
-                  <span className="hover:animate-pulse hover:cursor-grab">
-                    👋
-                  </span>
-                </h1>
-              </div>
-              <div>
-                <p>
-                  Software Developer with 2+ years of experience in building
-                  scalable web applications, Microservices, REST API’s and LLM
-                  integrations using Angular, FastAPI and Spring Boot.
-                  Proficient in containerized deployments with Docker and
-                  Kubernetes, with a strong focus on clean, maintainable, and
-                  testable code. Experienced in collaborating across small and
-                  large agile teams to deliver high-quality, production-grade
-                  software.
-                </p>
-              </div>
-              <div>
-                <p className="text-xs">
-                  <i className="pi pi-map-marker"></i>
-                  &nbsp; Bangalore, India
-                </p>
-              </div>
-            </div>
-          </div>
-          <Skills />
+    <section className="mx-auto grid w-full max-w-5xl items-center gap-8 md:grid-cols-[1fr_220px] md:gap-12">
+      <div>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#718075]">Software developer · Bangalore, India</p>
+        <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.08] text-[#17231d] md:text-6xl">I build useful things for the web.</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-[#59645c]">
+          I’m Pratheek, a software developer with 2+ years of experience building web applications, microservices, and LLM integrations with Angular, FastAPI, and Spring Boot.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-2" aria-label="Focus areas">
+          {["Product interfaces", "Backend systems", "Applied AI", "Cloud-native apps"].map((item) => <span key={item} className="rounded-full border border-[#d9ded6] px-3 py-1.5 text-xs font-medium text-[#405047]">{item}</span>)}
         </div>
-      )}
-    </div>
+        <div className="mt-7">
+          <Button label="Open résumé" icon="pi pi-external-link" onClick={() => window.open("/PratheekBJ.pdf", "_blank", "noopener,noreferrer")} />
+        </div>
+      </div>
+      <div className="hidden justify-self-end md:block">
+        <Image src="/profile.png" alt="Pratheek" width={220} height={220} priority className="aspect-square rounded-lg object-cover" />
+      </div>
+    </section>
   );
 }

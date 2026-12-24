@@ -1,56 +1,27 @@
 "use client";
 
-import Loading from "@/components/loader/loading";
-import Image from "next/image";
-import { useEffect, useState } from "react";
 import experience from '../../data/experience.json';
 
 export default function Experience() {
-  const [loading, setLoading] = useState(true);
-  useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 1000);
-  },  [])
-
   return (
-    <div className="w-full h-full flex overflow-auto pt-2 mb-2">
-      {
-        loading ? 
-          <Loading/> 
-        :
-          <div className="w-4/5 m-auto h-auto flex flex-col gap-10 relative before:absolute before:w-0.5 before:h-full before:left-5/10 before:-z-50 before:bg-blue-400">
-            {experience.map(el => {
-              return (
-                <div key={el.role} className={` relative z-50 bg-background w-full h-auto p-2 rounded-md shadow-sm ml-auto ${el.active ? 'activeExp' : 'notActiveExp'} transform transition duration-250 hover:scale-110 `}>
-                  {el.active ? 
-                    <div className="absolute -left-7 rounded-4xl h-6 w-6 bg-background flex items-center justify-center">
-                      <Image 
-                        alt="dp"
-                        src="/docker.svg"
-                        height={100}
-                        width={100}
-                      />
-                    </div>
-                    :
-                    <></>
-                    // <div className="absolute -left-7 rounded-4xl h-6 w-6 bg-gray-400 flex items-center justify-center">
-                    // </div>
-                  }
-                  <p className="absolute -top-3 right-2 bg-background p-0.5">{el.fromTo}</p>
-                  <div className="flex items-center">
-                    <h3>{el.company} &nbsp; : &nbsp; {el.role}</h3>
-                  </div>
-                  <br/>
-                  <div>
-                    {el.description.map(p => <p key={p}>· {p}</p>)}
-                  </div>
-                  <p>{el.techUsed}</p>
-                </div>
-              )
-            })}
-          </div>
-      }
-    </div>
+    <section className="mx-auto w-full max-w-4xl">
+      <h1 className="mb-7 text-3xl font-semibold text-[#17231d]">Experience</h1>
+      <div className="space-y-4">
+        {experience.map((item) => (
+          <article key={`${item.company}-${item.role}`} className="relative rounded-lg border border-[#d9ded6] bg-white p-5 md:p-6">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p className="text-sm font-medium text-[#718075]">{item.company}</p>
+                <h2 className="mt-1 text-lg font-semibold text-[#17231d]">{item.role}</h2>
+              </div>
+              <span className="rounded-full bg-[#e9f0e9] px-3 py-1 text-xs font-medium text-[#405b45]">{item.fromTo}</span>
+            </div>
+            <ul className="mt-4 space-y-2 text-sm leading-6 text-[#59645c]">
+              {item.description.flatMap((line) => line.split("\n")).filter(Boolean).map((line) => <li key={line}>{line.replace(/^\s*-\s*/, "")}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
