@@ -5,7 +5,8 @@ import { AngularOriginal, DockerOriginal, GoOriginal, HelmOriginal, JavaOriginal
 export default function Skills() {
 
   return (
-    <div className="w-full h-full flex flex-col justify-center items-center mb-1">
+    <section className="mx-auto flex w-full max-w-5xl flex-col items-center justify-center">
+      <h1 className="mb-7 w-full text-3xl font-semibold text-[#17231d]">Skills & tools</h1>
       <div className="flex flex-col w-full h-full justify-evenly gap-10 md:gap-5">
         <div className="w-full flex items-center flex-col gap-2">
           <div>
@@ -66,6 +67,6 @@ export default function Skills() {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
