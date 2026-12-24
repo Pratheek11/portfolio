@@ -1,74 +1,129 @@
-"use client";
+import Image from "next/image";
+import experience from "@/data/experience.json";
+import projects from "@/data/projects.json";
 
-import { useState } from "react";
-import { TabMenu } from "primereact/tabmenu";
-import type { MenuItem } from "primereact/menuitem";
-import Socials from "@/components/socials/socials";
-import Home from "@/components/home/page";
-import Experience from "@/components/experience/page";
-import Projects from "@/components/projects/page";
-import Skills from "@/components/skills/page";
-
-const sections = [
-    { label: "Home", icon: "pi pi-home" },
-    { label: "Experience", icon: "pi pi-briefcase" },
-    { label: "Projects", icon: "pi pi-code" },
-    { label: "Skills", icon: "pi pi-bolt" },
-    { label: "Contact", icon: "pi pi-envelope" },
+const skillGroups = [
+    { name: "Languages", items: "Java · Python · TypeScript · JavaScript · SQL" },
+    { name: "Frontend", items: "React · Angular · Next.js · Tailwind CSS" },
+    { name: "Backend", items: "Spring Boot · FastAPI · Node.js · REST · Microservices" },
+    { name: "Platform & AI", items: "Docker · Kubernetes · LangGraph · RAG · LLMs" },
 ];
 
 export default function Page() {
-    const [activeIndex, setActiveIndex] = useState(0);
-    const activeSection = sections[activeIndex];
-    const menuItems: MenuItem[] = sections.map(({ label, icon }) => ({ label, icon }));
-
-    const renderSection = () => {
-        switch (activeIndex) {
-            case 1: return <Experience />;
-            case 2: return <Projects />;
-            case 3: return <Skills />;
-            case 4:
-                return (
-                    <section className="mx-auto flex min-h-[360px] w-full max-w-3xl flex-col justify-center">
-                        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#718075]">Let’s connect</p>
-                        <h1 className="mt-3 text-4xl font-semibold leading-tight text-[#17231d] md:text-5xl">Have a good project in mind?</h1>
-                        <p className="mt-4 max-w-xl leading-7 text-[#59645c]">I’m open to interesting software engineering roles and conversations about building useful products.</p>
-                        <div className="mt-7 flex flex-wrap gap-3">
-                            <a className="contact-link" href="mailto:pratheek1101@gmail.com"><i className="pi pi-envelope" aria-hidden="true" /> Email</a>
-                            <a className="contact-link" href="https://www.linkedin.com/in/pratheek-achar-9a290a1b1" target="_blank" rel="noreferrer"><i className="pi pi-linkedin" aria-hidden="true" /> LinkedIn</a>
-                            <a className="contact-link" href="https://github.com/Pratheek11" target="_blank" rel="noreferrer"><i className="pi pi-github" aria-hidden="true" /> GitHub</a>
-                        </div>
-                    </section>
-                );
-            default: return <Home />;
-        }
-    };
-
     return (
-        <main className="portfolio flex h-full min-h-0 flex-col overflow-hidden bg-[#f5f6f2]">
-            <div className="h-[72px] w-full">
-                <Socials />
-            </div>
-            <nav className="portfolio-tabs mx-auto w-full max-w-6xl px-4 md:px-10" aria-label="Portfolio pages">
-                <TabMenu model={menuItems} activeIndex={activeIndex} onTabChange={(event) => setActiveIndex(event.index)} />
-            </nav>
-            <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8 pt-5 md:px-10">
-                <div className="mx-auto w-full max-w-6xl">
-                    <div className="mb-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.12em] text-[#718075]">
-                        <span>Portfolio pod / {activeSection.label}</span>
-                        <span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-[#71a985]" /> Deployed</span>
-                    </div>
-                    <div className="overflow-hidden rounded-lg border border-[#d9ded6] bg-white/70">
-                        <div className="flex h-10 items-center justify-between border-b border-[#e7ebe4] px-4 text-xs text-[#748078]">
-                            <span className="flex items-center gap-2"><i className="pi pi-box text-[#68846e]" aria-hidden="true" /> POD-{String(activeIndex + 1).padStart(2, "0")}</span>
-                            <span>READY · {activeSection.label.toUpperCase()}</span>
-                        </div>
-                        <div key={activeSection.label} className="pod-deploy p-5 md:p-9">
-                            {renderSection()}
-                        </div>
+        <main className="site-shell">
+            <header className="site-header">
+                <a className="wordmark" href="#top" aria-label="Pratheek Achar, home">
+                    <Image
+                        className="header-avatar"
+                        src="/dp.jpg"
+                        alt=""
+                        width={34}
+                        height={34}
+                        style={{ width: "34px", height: "34px", objectFit: "cover" }}
+                    />
+                    <span>PA<span>.</span></span>
+                </a>
+                <nav className="site-nav" aria-label="Main navigation">
+                    <a href="#work">Work</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <a className="availability" href="mailto:pratheek1101@gmail.com"><span /> Available for opportunities</a>
+            </header>
+
+            <section className="hero-section page-width" id="top">
+                <div className="hero-copy">
+                    <p className="eyebrow"><span>Software engineer</span><span className="eyebrow-divider" />Bengaluru, India</p>
+                    <h1>Pratheek<br /><span>Achar.</span></h1>
+                    <p className="hero-summary">I build thoughtful web products, dependable backend systems, and practical AI workflows.</p>
+                    <p className="hero-detail">Currently at AT&amp;T, working across product interfaces, microservices, and cloud-native applications.</p>
+                    <div className="hero-actions">
+                        <a className="action-primary" href="#work">Explore selected work <span aria-hidden="true">↓</span></a>
+                        <a className="action-secondary" href="/PratheekBJ.pdf" target="_blank" rel="noreferrer">Résumé <span aria-hidden="true">↗</span></a>
                     </div>
                 </div>
-            </div>
+                <figure className="hero-portrait">
+                    <Image src="/dp.jpg" alt="Pratheek Achar" width={1200} height={1800} priority sizes="(max-width: 767px) 88vw, 40vw" />
+                    <figcaption><span>01 / 05</span><span>Building with care, shipping with purpose.</span></figcaption>
+                </figure>
+            </section>
+
+            <section className="content-section page-width" id="work">
+                <div className="section-heading">
+                    <p className="section-index">01 / Selected work</p>
+                    <h2>Things I’ve built</h2>
+                </div>
+                <div className="project-list">
+                    {projects.map((project, index) => (
+                        <article className="project-row" key={project.title}>
+                            <span className="row-index">0{index + 1}</span>
+                            <div className="project-copy">
+                                <h3>{project.title}</h3>
+                                <p>{project.description.split("\n\n")[0]}</p>
+                            </div>
+                            <p className="project-tech">{project.tech.join(" · ")}</p>
+                            <a className="row-link" href={project.repo} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}>↗</a>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section className="content-section page-width" id="experience">
+                <div className="section-heading">
+                    <p className="section-index">02 / Experience</p>
+                    <h2>Where I’ve worked</h2>
+                </div>
+                <div className="experience-list">
+                    {experience.map((job) => (
+                        <article className="experience-row" key={`${job.company}-${job.role}`}>
+                            <div className="experience-meta">
+                                <span>{job.company}</span>
+                                <span>{job.fromTo}</span>
+                            </div>
+                            <div>
+                                <h3>{job.role}</h3>
+                                <ul>
+                                    {job.description.flatMap((entry) => entry.split("\n")).filter(Boolean).map((item) => (
+                                        <li key={item}>{item.replace(/^\s*-\s*/, "")}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </article>
+                    ))}
+                </div>
+            </section>
+
+            <section className="content-section page-width" id="skills">
+                <div className="section-heading">
+                    <p className="section-index">03 / Toolkit</p>
+                    <h2>Tools for the whole stack</h2>
+                </div>
+                <div className="skill-list">
+                    {skillGroups.map((group) => (
+                        <div className="skill-row" key={group.name}>
+                            <h3>{group.name}</h3>
+                            <p>{group.items}</p>
+                        </div>
+                    ))}
+                </div>
+            </section>
+
+            <footer className="contact-section" id="contact">
+                <div className="contact-inner page-width">
+                    <div>
+                        <p className="section-index">04 / Get in touch</p>
+                        <h2>Have something<br />good to build?</h2>
+                    </div>
+                    <div className="contact-links">
+                        <a href="mailto:pratheek1101@gmail.com">pratheek1101@gmail.com <span aria-hidden="true">↗</span></a>
+                        <a href="https://www.linkedin.com/in/pratheek-achar-9a290a1b1" target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/Pratheek11" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <p className="copyright">© 2026 Pratheek Achar <span>Made in Bengaluru</span></p>
+                </div>
+            </footer>
         </main>
     );
 }
